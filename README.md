@@ -1,88 +1,198 @@
-# 🏗 Scaffold-ETH 2
+Распределенное приложение для голосования, построенное на Ethereum с использованием Scaffold-ETH 2.
 
-<h4 align="center">
-  <a href="https://docs.scaffoldeth.io">Documentation</a> |
-  <a href="https://scaffoldeth.io">Website</a>
-</h4>
+## Описание проекта
 
-🧪 An open-source, up-to-date toolkit for building decentralized applications (dapps) on the Ethereum blockchain. It's designed to make it easier for developers to create and deploy smart contracts and build user interfaces that interact with those contracts.
+Это полнофункциональная система децентрализованного голосования, которая позволяет:
 
-⚙️ Built using NextJS, RainbowKit, Foundry/Hardhat, Wagmi, Viem, and Typescript.
+- Создавать голосования с множественными вариантами ответов (2-10)
+- Голосовать за выбранный вариант (один голос на адрес)
+- Устанавливать временные ограничения для голосований
+- Просматривать результаты в реальном времени
+- Завершать голосования (создателем или автоматически по времени)
+- Гарантировать прозрачность и безопасность через блокчейн
 
-- ✅ **Contract Hot Reload**: Your frontend auto-adapts to your smart contract as you edit it.
-- 🪝 **[Custom hooks](https://docs.scaffoldeth.io/hooks/)**: Collection of React hooks wrapper around [wagmi](https://wagmi.sh/) to simplify interactions with smart contracts with typescript autocompletion.
-- 🧱 [**Components**](https://docs.scaffoldeth.io/components/): Collection of common web3 components to quickly build your frontend.
-- 🔥 **Burner Wallet & Local Faucet**: Quickly test your application with a burner wallet and local faucet.
-- 🔐 **Integration with Wallet Providers**: Connect to different wallet providers and interact with the Ethereum network.
+## Технологический стек
 
-![Debug Contracts tab](https://github.com/scaffold-eth/scaffold-eth-2/assets/55535804/b237af0c-5027-4849-a5c1-2e31495cccb1)
+- **Blockchain**: Ethereum, Solidity
+- **Frontend**: Next.js 14, React, TypeScript
+- **Styling**: Tailwind CSS, DaisyUI
+- **Smart Contracts**: Hardhat
+- **Web3**: Wagmi, Viem
+- **Testing**: Chai, Ethers.js
 
-## Requirements
+## Предварительные требования
 
-Before you begin, you need to install the following tools:
+Перед началом работы установите:
 
-- [Node (>= v20.18.3)](https://nodejs.org/en/download/)
-- Yarn ([v1](https://classic.yarnpkg.com/en/docs/install/) or [v2+](https://yarnpkg.com/getting-started/install))
-- [Git](https://git-scm.com/downloads)
+- **Node.js** >= v18.17
+- **Yarn** v1 или v2+
+- **Git**
 
-## Quickstart
+## Быстрый старт
 
-To get started with Scaffold-ETH 2, follow the steps below:
+### 1. Клонирование репозитория
 
-1. Install the latest version of Scaffold-ETH 2
-
+```bash
+git clone https://github.com/your_username/voting-dapp.git
+cd voting-dapp
 ```
-npx create-eth@latest
+
+### 2. Установка зависимостей
+
+```bash
+yarn install
 ```
 
-This command will install all the necessary packages and dependencies, so it might take a while.
+### 3. Запуск локальной Ethereum сети
 
-> [!NOTE]
-> You can also initialize your project with one of our extensions to add specific features or starter-kits. Learn more in our [extensions documentation](https://docs.scaffoldeth.io/extensions/).
+Откройте терминал и запустите:
 
-2. Run a local network in the first terminal:
-
-```
+```bash
 yarn chain
 ```
 
-This command starts a local Ethereum network that runs on your local machine and can be used for testing and development. Learn how to [customize your network configuration](https://docs.scaffoldeth.io/quick-start/environment#1-initialize-a-local-blockchain).
+Эта команда запустит локальную Hardhat сеть. Держите этот терминал открытым.
 
-3. On a second terminal, deploy the test contract:
+### 4. Деплой смарт-контракта
 
-```
+В новом терминале выполните:
+
+```bash
 yarn deploy
 ```
 
-This command deploys a test smart contract to the local network. You can find more information about how to customize your contract and deployment script in our [documentation](https://docs.scaffoldeth.io/quick-start/environment#2-deploy-your-smart-contract).
+Эта команда:
+- Скомпилирует смарт-контракт `VotingSystem.sol`
+- Задеплоит его в локальную сеть
+- Создаст тестовое голосование для демонстрации
 
-4. On a third terminal, start your NextJS app:
+### 5. Запуск фронтенда
 
-```
+В третьем терминале запустите:
+
+```bash
 yarn start
 ```
 
-Visit your app on: `http://localhost:3000`. You can interact with your smart contract using the `Debug Contracts` page. You can tweak the app config in `packages/nextjs/scaffold.config.ts`.
+Приложение откроется по адресу: **http://localhost:3000**
 
-**What's next**:
+## Тестирование
 
-Visit the [What's next section of our docs](https://docs.scaffoldeth.io/quick-start/environment#whats-next) to learn how to:
+### Запуск тестов смарт-контракта
 
-- Edit your smart contracts
-- Edit your deployment scripts
-- Customize your frontend
-- Edit the app config
-- Writing and running tests
-- [Setting up external services and API keys](https://docs.scaffoldeth.io/deploying/deploy-smart-contracts#configuration-of-third-party-services-for-production-grade-apps)
+```bash
+yarn hardhat:test
+```
 
-## Documentation
+### Запуск конкретного теста
 
-Visit our [docs](https://docs.scaffoldeth.io) to learn all the technical details and guides of Scaffold-ETH 2.
+```bash
+yarn hardhat:test --grep "Создание голосования"
+```
 
-To know more about its features, check out our [website](https://scaffoldeth.io).
+### Проверка покрытия кода
 
-## Contributing to Scaffold-ETH 2
+```bash
+yarn hardhat:coverage
+```
 
-We welcome contributions to Scaffold-ETH 2!
+## Использование приложения
 
-Please see [CONTRIBUTING.MD](https://github.com/scaffold-eth/scaffold-eth-2/blob/main/CONTRIBUTING.md) for more information and guidelines for contributing to Scaffold-ETH 2.
+### Создание голосования
+
+1. Подключите MetaMask кошелек
+2. Заполните форму:
+   - Заголовок голосования
+   - Описание
+   - Варианты ответов (минимум 2, максимум 10)
+   - Длительность в днях
+3. Нажмите "Создать голосование"
+4. Подтвердите транзакцию в MetaMask
+
+### Участие в голосовании
+
+1. Выберите голосование из списка
+2. Выберите вариант ответа
+3. Нажмите "Проголосовать"
+4. Подтвердите транзакцию
+
+### Просмотр результатов
+
+Результаты отображаются в реальном времени:
+- Количество голосов за каждый вариант
+- Процентное соотношение
+- Прогресс-бар для визуализации
+- Общее количество голосов
+
+## Конфигурация
+
+### Настройка Hardhat (hardhat.config.ts)
+
+Основные параметры сети уже настроены. Для деплоя в тестовые сети (Sepolia, Goerli) добавьте:
+
+```typescript
+networks: {
+  sepolia: {
+    url: process.env.SEPOLIA_RPC_URL,
+    accounts: [process.env.PRIVATE_KEY]
+  }
+}
+```
+
+### Настройка фронтенда (scaffold.config.ts)
+
+Измените параметры в `packages/nextjs/scaffold.config.ts`:
+
+- `targetNetwork`: сеть для подключения
+- `pollingInterval`: частота обновления данных
+- `burnerWallet`: включить/выключить временный кошелек
+
+## Основные функции смарт-контракта
+
+### createProposal()
+Создает новое голосование с заданными параметрами.
+
+**Параметры:**
+- `title`: заголовок
+- `description`: описание
+- `options`: массив вариантов ответов
+- `duration`: длительность в секундах
+
+### vote()
+Позволяет пользователю проголосовать.
+
+**Параметры:**
+- `proposalId`: ID голосования
+- `optionIndex`: индекс выбранного варианта
+
+### getProposal()
+Возвращает полную информацию о голосовании.
+
+**Параметры:**
+- `proposalId`: ID голосования
+
+### endProposal()
+Завершает голосование (только создатель или после истечения времени).
+
+**Параметры:**
+- `proposalId`: ID голосования
+
+
+## Примеры использования
+
+### Пример создания голосования через скрипт
+
+```typescript
+const proposal = await votingSystem.createProposal(
+  "Выбор языка программирования",
+  "Какой язык изучать в следующем семестре?",
+  ["JavaScript", "Python", "Rust", "Go"],
+  7 * 24 * 60 * 60 // 7 дней
+);
+```
+
+### Пример голосования
+
+```typescript
+await votingSystem.vote(0, 1); // Голосовать за вариант #1 в голосовании #0
+```
